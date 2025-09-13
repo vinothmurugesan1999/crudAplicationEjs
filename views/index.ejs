@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Application</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <h1>User Management</h1>
+
+    <form id="user-form">
+        <input type="hidden" id="user-id" name="id">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <button type="submit">Add User</button>
+    </form>
+
+    <hr>
+
+    <form id="find-user-form">
+        <label for="find-id">User ID:</label>
+        <input type="text" id="find-id" name="id" required>
+        <button type="submit">Find User</button>
+    </form>
+
+    <hr>
+
+    <h2>Users</h2>
+    <table border="1" id="user-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% users.forEach(user => { %>
+                <tr data-id="<%= user._id %>">
+                    <td><%= user.name %></td>
+                    <td><%= user.email %></td>
+                    <td><button class="edit-btn" data-id="<%= user._id %>" data-name="<%= user.name %>" data-email="<%= user.email %>">Edit</button></td>
+                    <td><button class="delete-btn" data-id="<%= user._id %>">Delete</button></td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h2>JSON Data</h2>
+    <textarea id="json-output" rows="10" cols="50" readonly><%= foundUser ? JSON.stringify(foundUser, null, 2) : (updatedUser ? JSON.stringify(updatedUser, null, 2) : '') %></textarea>
+
+    <script src="/js/main.js"></script>
+
+</body>
+</html>
